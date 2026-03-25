@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رسالة لكبار السن</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --teal:#0b7b6e;--teal-l:rgba(11,123,110,.1);--teal-m:rgba(11,123,110,.25);
+  --pink:#7b1040;--pink-l:rgba(123,16,64,.1);--pink-m:rgba(123,16,64,.25);
+  --blue:#1a2566;--blue-l:rgba(26,37,102,.1);--blue-m:rgba(26,37,102,.22);
+  --bg:#fafaf8;--paper:#fff;--bg2:#f0eee8;--border:#d8d4e8;--gray:#8a88a8;
+}
+html,body{min-height:100vh;background:var(--bg);font-family:'Cairo',sans-serif;direction:rtl;overflow-x:hidden}
+html::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 55% 40% at 0 0,rgba(11,123,110,.09) 0%,transparent 55%),
+    radial-gradient(ellipse 50% 38% at 100% 95%,rgba(123,16,64,.08) 0%,transparent 55%),
+    radial-gradient(ellipse 45% 32% at 90% 5%,rgba(26,37,102,.07) 0%,transparent 50%)}
+.scr{display:none;flex-direction:column;min-height:100vh;position:relative;z-index:1;padding-bottom:48px}
+.scr.on{display:flex}
+.lbl{font-size:.85rem;font-weight:700;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+.h1{font-family:'Cairo',sans-serif;font-size:3.2rem;font-weight:900;line-height:1.15;color:var(--pink);margin-bottom:16px}
+.h2{font-family:'Cairo',sans-serif;font-size:2rem;font-weight:800;line-height:1.25;color:var(--pink);margin-bottom:16px}
+.body{font-size:1.18rem;line-height:1.95;color:var(--blue);margin-bottom:16px}
+.body-sm{font-size:1.05rem;line-height:1.9;color:var(--blue);margin-bottom:14px}
+.pad{padding:28px 24px 0}
+.sp{height:16px}
+.nav{padding:16px 20px 10px;display:flex;align-items:center;justify-content:space-between;background:rgba(250,250,248,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+.back{background:none;border:none;color:var(--gray);font-family:'Cairo',sans-serif;font-size:1rem;cursor:pointer;padding:4px 0}
+.step{font-size:.9rem;color:var(--gray);font-weight:700}
+.prog{display:flex;gap:5px;padding:0 20px 14px}
+.dot{flex:1;height:4px;border-radius:2px;background:var(--border);transition:background .3s}
+.dot.done{background:var(--teal)}.dot.cur{background:var(--pink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:20px 24px;border-radius:50px;border:none;cursor:pointer;font-family:'Cairo',sans-serif;font-size:1.2rem;font-weight:700;transition:transform .13s,box-shadow .18s;margin:8px 24px}
+.btn:active{transform:scale(.97)}
+.bp{background:var(--pink);color:#fff;box-shadow:0 4px 22px rgba(123,16,64,.3)}
+.bt{background:var(--teal);color:#fff;box-shadow:0 4px 22px rgba(11,123,110,.3)}
+.bb{background:var(--blue);color:#fff;box-shadow:0 4px 22px rgba(26,37,102,.28)}
+.bg{background:var(--bg2);color:var(--blue);border:1.5px solid var(--border)}
+.pq{padding:22px 24px;border-right:6px solid var(--pink);background:var(--paper);margin-bottom:16px;box-shadow:0 2px 12px rgba(26,37,102,.06)}
+.pq p{font-family:'Cairo',sans-serif;font-size:1.22rem;line-height:1.95;color:var(--blue)}
+.pq strong{color:var(--pink)}
+.ban{padding:26px 24px;background:linear-gradient(135deg,var(--pink),var(--blue));margin-bottom:14px}
+.ban .bl{font-size:.75rem;font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,.6);text-transform:uppercase;margin-bottom:10px}
+.ban p{font-family:'Cairo',sans-serif;font-size:1.18rem;line-height:1.9;color:#fff}
+.ri{display:flex;align-items:center;gap:14px;padding:15px 16px;background:var(--bg);border-radius:14px;border:1.5px solid var(--border);cursor:pointer;margin-bottom:10px;transition:border-color .2s,background .2s}
+.ri.on{border-color:var(--teal);background:var(--teal-l)}
+.ri-ico{font-size:1.4rem;flex-shrink:0;width:32px;text-align:center}
+.ri-txt{font-size:1.08rem;color:var(--blue);line-height:1.55;flex:1}
+.ri.on .ri-txt{color:var(--teal);font-weight:700}
+.ri-chk{width:26px;height:26px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .2s}
+.ri.on .ri-chk{background:var(--teal);border-color:var(--teal);color:#fff}
+.tc{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border-radius:20px;border:1px solid var(--border);padding:18px;box-shadow:0 2px 10px rgba(26,37,102,.06);margin-bottom:12px}
+.tc-n{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cairo',sans-serif;font-size:.95rem;font-weight:700;color:#fff;flex-shrink:0}
+.tc h3{font-family:'Cairo',sans-serif;font-size:1.15rem;font-weight:700;color:var(--pink);margin-bottom:6px;line-height:1.4}
+.tc p{font-size:1.02rem;line-height:1.8;color:var(--blue)}
+.ll{font-family:'Cairo',sans-serif;font-size:1.22rem;line-height:2.1;color:var(--blue);margin-bottom:20px;display:none}
+.ll.shown{display:block}
+.ll.bold{color:var(--pink);font-weight:800;font-size:1.32rem}
+.ll.hi{color:var(--teal);font-weight:700}
+.rbox{background:var(--paper);border-radius:20px;border:2px solid var(--teal-m);padding:22px;box-shadow:0 4px 18px rgba(11,123,110,.1);margin-bottom:16px}
+textarea{width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;font-family:'Cairo',sans-serif;font-size:1.08rem;color:var(--blue);resize:none;line-height:1.75;transition:border-color .2s}
+textarea:focus{outline:none;border-color:var(--teal)}
+textarea::placeholder{color:var(--gray)}
+.cls{background:linear-gradient(150deg,var(--teal) 0%,#032a26 100%);padding:36px 24px 44px}
+.hlb{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:18px;margin-top:22px;text-align:center}
+</style>
+</head>
+<body>
+
+<!-- S0 -->
+<div id="s0" class="scr on">
+  <div style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:44px 24px 56px;background:linear-gradient(160deg,#fafaf8 0%,#f0ecf4 100%)">
+    <div class="lbl">الائتلاف الإسرائيلي للصدمات النفسية</div>
+    <div class="h1">نحن<br>هنا لكم.</div>
+    <p class="body" style="margin-bottom:32px">رسالة لكبار السن<br>في أوقات صعبة.</p>
+    <p style="font-family:'Cairo',sans-serif;color:var(--gray);margin-bottom:40px;font-size:1.08rem;line-height:1.85">حين يُطلب منكم البقاء أقوياء —<br>هناك من يرى صعوبتكم أيضاً.</p>
+    <button class="btn bp" style="margin:0" onclick="go(1)">أنا مستعد/ة للقراءة &#8592;</button>
+  </div>
+</div>
+
+<!-- S1 -->
+<div id="s1" class="scr">
+  <div class="nav"><button class="back" onclick="go(0)">رجوع &#8594;</button><span class="step">١ / ٦</span></div>
+  <div class="prog" id="pg1"></div>
+  <div class="pad">
+    <div class="lbl">نحن هنا</div>
+    <div class="h2">هناك شيء<br>أردنا قوله لكم.</div>
+    <p class="body">ليس نصيحة. ليس تعليمات. ببساطة: نحن نراكم. ما تحملونه، والقوة التي تستنهضونها كل يوم من جديد.</p>
+    <p style="font-family:'Cairo',sans-serif;font-size:1.3rem;font-weight:700;line-height:1.85;color:var(--pink);margin-bottom:20px">لديكم تجربة حياتية تحميكم —<br>حتى حين لا تشعرون بذلك.</p>
+    <p class="body">حتى لو كانت هناك أيام ثقيلة. حتى لو لم يهدأ القلق. حتى لو يطلب الجسم راحة يصعب إعطاؤها — نحن هنا. ليس بعيدين. حاضرون.</p>
+  </div>
+  <div class="pq"><p>ما تشعرون به — مفهوم تماماً. ونحن هنا بجانبكم، <strong>لستم وحدكم في ذلك.</strong></p></div>
+  <button class="btn bt" onclick="go(2)">أفهم — أكمل/ي &#8592;</button>
+</div>
+
+<!-- S2 -->
+<div id="s2" class="scr">
+  <div class="nav"><button class="back" onclick="go(1)">رجوع &#8594;</button><span class="step">٢ / ٦</span></div>
+  <div class="prog" id="pg2"></div>
+  <div class="pad">
+    <div class="lbl">ما نشعر به</div>
+    <div class="h2">ما الذي تعرفه<br>من هذه الفترة؟</div>
+    <p class="body-sm" style="margin-bottom:20px">ضع/ي علامة على ما يعبّر عنك — كم تشاء:</p>
+  </div>
+  <div style="padding:0 20px" id="rlist"></div>
+  <div class="pq"><p>كل ما علّمته — جسدك يحميك. <strong>هذا ليس مرضاً. هذا إنسانية.</strong></p></div>
+  <button class="btn bt" onclick="go(3)">نعم — هذا ما أشعر به &#8592;</button>
+</div>
+
+<!-- S3 -->
+<div id="s3" class="scr">
+  <div class="nav"><button class="back" onclick="go(2)">رجوع &#8594;</button><span class="step">٣ / ٦</span></div>
+  <div class="prog" id="pg3"></div>
+  <div style="padding:26px 24px 8px">
+    <div class="lbl">الرسالة</div>
+    <div id="lbody"></div>
+  </div>
+  <div id="lnext" style="display:none">
+    <button class="btn bb" onclick="go(4)">التالي &#8592;</button>
+  </div>
+  <div class="sp"></div>
+</div>
+
+<!-- S4 -->
+<div id="s4" class="scr">
+  <div class="nav"><button class="back" onclick="go(3)">رجوع &#8594;</button><span class="step">٤ / ٦</span></div>
+  <div class="prog" id="pg4"></div>
+  <div class="pad">
+    <div class="lbl">ما هو حقيقي</div>
+    <div class="h2" style="margin-bottom:18px">ثلاث حقائق<br>تستحقون سماعها:</div>
+  </div>
+  <div style="padding:0 20px">
+    <div class="tc"><div class="tc-n" style="background:var(--pink)">١</div><div><h3>لستم عبئاً</h3><p>قلقكم، احتياجاتكم — مشروعة. طلب المساعدة ليس عبئاً. إنه دعوة للقُرب.</p></div></div>
+    <div class="tc"><div class="tc-n" style="background:var(--teal)">٢</div><div><h3>تجربتكم لا تُقدّر بثمن</h3><p>أنتم من جيل عاش حالات عدم يقين لعقود وصمد فيها. لديكم معرفة وموارد لم يتراكم لدى الشباب بعد.</p></div></div>
+    <div class="tc"><div class="tc-n" style="background:var(--blue)">٣</div><div><h3>تواصلكم ينقذ أرواحاً</h3><p>محادثة واحدة بادرتم بها — حتى رسالة — تحميكم وتحمي الطرف الآخر. الترابط الاجتماعي أفضل درع.</p></div></div>
+  </div>
+  <div class="ban"><div class="bl">لنتذكر</div><p>القلق الذي تشعرون به يدل على أنكم تحبون. <strong>هذه قوة.</strong> والمحبة في أوقات كهذه — بطولة.</p></div>
+  <button class="btn bp" onclick="go(5)">للسؤال الذي ينتظر &#8592;</button>
+</div>
+
+<!-- S5 -->
+<div id="s5" class="scr">
+  <div class="nav"><button class="back" onclick="go(4)">رجوع &#8594;</button><span class="step">٥ / ٦</span></div>
+  <div class="prog" id="pg5"></div>
+  <div class="pad">
+    <div class="lbl">سؤال واحد</div>
+    <div class="h2" style="margin-bottom:14px">أنتم هنا.<br>قرأتم حتى هنا.<br>هذا كثير.</div>
+    <p class="body-sm" style="margin-bottom:22px">الآن سؤال واحد صغير — لا يلزمكم الإجابة:</p>
+  </div>
+  <div style="padding:0 20px 16px">
+    <div class="rbox">
+      <div class="lbl" style="margin-bottom:10px">فكرة صغيرة</div>
+      <p style="font-family:'Cairo',sans-serif;font-size:1.18rem;margin-bottom:14px;line-height:1.85;color:var(--blue)">ما الشيء الواحد — مهما كان صغيراً —<br>الذي ساعدني على تجاوز وقت صعب في الماضي؟</p>
+      <textarea rows="4" placeholder="اكتب/ي هنا، حتى كلمة واحدة..."></textarea>
+    </div>
+    <div class="pq" style="margin-bottom:0"><p>هذه الذكرى هي <strong>دليل</strong> — أنك صمدت. وخرجت. وأنت هنا.</p></div>
+  </div>
+  <button class="btn bt" onclick="go(6)">للختام &#8592;</button>
+</div>
+
+<!-- S6 -->
+<div id="s6" class="scr">
+  <div class="nav" style="background:rgba(11,123,110,.12)">
+    <button class="back" style="color:var(--teal)" onclick="go(5)">رجوع &#8594;</button>
+    <span class="step" style="color:var(--teal)">٦ / ٦</span>
+  </div>
+  <div class="prog" id="pg6"></div>
+  <div class="cls">
+    <div class="lbl" style="color:rgba(255,255,255,.55)">الختام</div>
+    <div style="font-family:'Cairo',sans-serif;font-size:2rem;font-weight:800;line-height:1.3;color:#fff;margin-bottom:18px">لستم وحدكم.<br>لن نتركوكم.</div>
+    <p style="font-size:1.12rem;line-height:1.9;color:rgba(255,255,255,.88);margin-bottom:16px">في كل يوم تنهضون فيه وتحاولون — حتى حين يصعب، حتى حين يتعب الجسم — تقومون بفعل صمود.</p>
+    <p style="font-size:1.12rem;line-height:1.9;color:rgba(255,255,255,.88);margin-bottom:16px">لا يُطلب منكم أن تكونوا أقوياء وحدكم. <strong style="color:#fff">مسموح لكم بالطلب.</strong> مسموح لكم بالتواصل. هذا ليس ضعفاً — هذه حكمة.</p>
+    <p style="font-family:'Cairo',sans-serif;font-size:1.15rem;line-height:1.95;color:rgba(255,255,255,.85);margin-bottom:8px">مررتم بأشياء صعبة — وخرجتم منها.<br>لديكم أدوات للتعامل.<br>ونحن هنا — إذا احتجتم.</p>
+    <p style="font-size:.95rem;color:rgba(255,255,255,.5)">بتقدير واحترام عميقَين،<br>الائتلاف الإسرائيلي للصدمات النفسية</p>
+    <div class="hlb">
+      <div style="font-size:.75rem;color:rgba(255,255,255,.5);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">لأي احتياج — مركز الصمود الوطني</div>
+      <div style="font-family:'Cairo',sans-serif;font-size:2.6rem;font-weight:800;color:#fff;letter-spacing:.05em;direction:ltr">5486*</div>
+      <div style="font-size:.93rem;color:rgba(255,255,255,.55);margin-top:4px">متاح لك ولأحفادك</div>
+    </div>
+  </div>
+  <div style="padding:20px 24px 12px">
+    <button class="btn bg" style="margin:0 0 12px" onclick="shr()">&#128149; أرسل/ي لمن يحتاج القراءة</button>
+    <button class="btn bg" style="margin:0" onclick="go(0)">&#8635; اقرأ/ي من البداية</button>
+  </div>
+</div>
+
+<script>
+var N=6, chk={}, ltimer=null;
+
+var RECS=[
+  ['&#128148;','خوف لا يهدأ — على الأبناء، الأحفاد، النفس'],
+  ['&#128564;','نوم مضطرب — استيقاظ، صعوبة في النوم'],
+  ['&#129310;','وحدة — ساعات طويلة وحيداً/ة، خاصة في الليل'],
+  ['&#128172;','أفكار لا تستريح — "ماذا سيحدث؟"'],
+  ['&#129464;','جسد يتفاعل — ضيق في الصدر، تعب، آلام'],
+  ['&#128241;','بُعد عن العائلة — لا نرى بعضنا، نقلق'],
+  ['&#128218;','أخبار تُثقل — صعب الانفصال، صعب المتابعة'],
+  ['&#127807;','شعور بغياب الدور — "ماذا أستطيع أن أفعل؟"']
+];
+
+var LTR=[
+  ['','عزيزي/عزيزتي القارئ/ة،'],
+  ['','نريدك/ِ أن تعرف/ي شيئاً قبل كل شيء: نحن هنا. ليس لنحلّ، ليس لننصح — بل لنكون حاضرين. بجانبك.'],
+  ['','لديك تجربة لم يتراكم لدى الشباب بعد. عرفت/ِ ما هو عدم اليقين — ومررت/ِ به. مررت/ِ بفترات بدت مستحيلة، وخرجت/ِ منها بمعرفة وبُعد نظر وقوة لا تزال فيك حتى الآن.'],
+  ['bold','القلق الذي تشعر/ين به — دليل على أنك تهتم/ين. هذا ليس ضعفاً. هذا محبة.'],
+  ['','مسموح لك/ِ أن تشعر/ي بثقل أحياناً. ومسموح لك/ِ بطلب المساعدة — دون أن تشعر/ي أنك تُثقل/ين. التواصل ليس عبئاً. إنه دعوة للقُرب الذي يريده الطرف الآخر.'],
+  ['hi','نحن نرى قوتك، وحاضرون بجانبك — في كل يوم تُكمل/ين فيه.']
+];
+
+function prog(id,cur){var el=document.getElementById('pg'+id);if(!el)return;var h='';for(var i=0;i<N;i++)h+='<div class="dot'+(i<cur?' done':i===cur?' cur':'')+'" ></div>';el.innerHTML=h;}
+
+function go(n){
+  document.querySelectorAll('.scr').forEach(function(s){s.classList.remove('on');});
+  var s=document.getElementById('s'+n);if(!s)return;
+  s.classList.add('on');window.scrollTo(0,0);
+  if(n>=1) prog(n,n);
+  if(n===2) buildRec();
+  if(n===3) buildLetter();
+}
+
+function buildRec(){
+  var c=document.getElementById('rlist');if(!c)return;
+  var h='';
+  for(var i=0;i<RECS.length;i++){
+    var on=!!chk[i];
+    h+='<div class="ri'+(on?' on':'')+'" onclick="tap('+i+')">'
+      +'<div class="ri-ico">'+RECS[i][0]+'</div>'
+      +'<div class="ri-txt">'+RECS[i][1]+'</div>'
+      +'<div class="ri-chk">'+(on?'&#10003;':'')+'</div></div>';
+  }
+  c.innerHTML=h;
+}
+
+function tap(i){chk[i]=!chk[i];buildRec();}
+
+function buildLetter(){
+  if(ltimer) clearTimeout(ltimer);
+  var c=document.getElementById('lbody');if(!c)return;
+  var h='';
+  for(var i=0;i<LTR.length;i++) h+='<div class="ll '+LTR[i][0]+'" id="lp'+i+'">'+LTR[i][1]+'</div>';
+  c.innerHTML=h;
+  document.getElementById('lnext').style.display='none';
+  for(var j=0;j<LTR.length;j++){
+    (function(idx){
+      ltimer=setTimeout(function(){var el=document.getElementById('lp'+idx);if(el)el.classList.add('shown');},300+idx*800);
+    })(j);
+  }
+  setTimeout(function(){var nb=document.getElementById('lnext');if(nb)nb.style.display='block';},300+LTR.length*800+600);
+}
+
+function shr(){
+  var t='رسالة لكبار السن في الأزمات\n\n"لستم وحدكم. لن نتركوكم."\n\nالائتلاف الإسرائيلي للصدمات النفسية | *5486';
+  if(navigator.share){navigator.share({text:t}).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){alert('تم النسخ');});}
+}
+</script>
+</body>
+</html>
